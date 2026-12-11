@@ -23,6 +23,13 @@ app.post('/api/friends', (req, res) => {
   res.status(201).json(friends);
 });
 
+app.delete('/api/friends/:name', (req, res) => {
+  const index = friends.findIndex((f) => f.toLowerCase() === req.params.name.toLowerCase());
+  if (index === -1) return res.status(404).json({ error: 'Friend not found' });
+  friends.splice(index, 1);
+  res.json(friends);
+});
+
 // Static assets. Locally this serves public/ (including index.html at "/").
 // On Vercel, public/ is served from the CDN instead.
 app.use(express.static(PUBLIC_DIR));
