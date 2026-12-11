@@ -12,6 +12,7 @@
       <span class="brand">Webinar<span>Claude</span></span>
       <nav>
         <a href="#home">Home</a>
+        <a href="#friends">Friends</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -25,6 +26,18 @@
       <a class="btn" href="#about">Learn More</a>
     </div>
   </main>
+
+  <section id="friends" class="section friends">
+    <div class="container">
+      <h2>My YouTube Friends</h2>
+      <form id="friend-form" class="friend-form">
+        <input id="friend-name" type="text" maxlength="50" placeholder="Enter a friend's name" required>
+        <button type="submit" class="btn-primary">Add Friend</button>
+      </form>
+      <p id="friend-error" class="error" role="alert"></p>
+      <ul id="friend-list" class="friend-list"></ul>
+    </div>
+  </section>
 
   <section id="about" class="section">
     <div class="container cards">
@@ -46,5 +59,7 @@
   <footer id="contact" class="footer">
     <div class="container">&copy; 2026 WebinarClaude. All rights reserved.</div>
   </footer>
+
+  <script src="/friends.js"></script>
 </body>
 </html>

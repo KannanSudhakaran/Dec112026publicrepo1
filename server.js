@@ -5,6 +5,24 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
+// In-memory store (resets when the server restarts)
+const friends = ['Kannan', 'Koenig', 'Vatan'];
+
+app.use(express.json());
+
+app.get('/api/friends', (req, res) => res.json(friends));
+
+app.post('/api/friends', (req, res) => {
+  const name = typeof req.body?.name === 'string' ? req.body.name.trim() : '';
+  if (!name) return res.status(400).json({ error: 'Name is required' });
+  if (name.length > 50) return res.status(400).json({ error: 'Name must be 50 characters or fewer' });
+  if (friends.some((f) => f.toLowerCase() === name.toLowerCase())) {
+    return res.status(409).json({ error: `${name} is already in the list` });
+  }
+  friends.push(name);
+  res.status(201).json(friends);
+});
+
 // Static assets. Locally this serves public/ (including index.html at "/").
 // On Vercel, public/ is served from the CDN instead.
 app.use(express.static(PUBLIC_DIR));
