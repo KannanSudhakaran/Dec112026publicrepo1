@@ -7,7 +7,17 @@ function render(friends) {
   list.replaceChildren(
     ...friends.map((name) => {
       const li = document.createElement('li');
-      li.textContent = name; // textContent avoids HTML injection
+      const label = document.createElement('span');
+      label.textContent = name; // textContent avoids HTML injection
+
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'btn-delete';
+      del.textContent = 'Delete';
+      del.setAttribute('aria-label', `Delete ${name}`);
+      del.addEventListener('click', () => deleteFriend(name));
+
+      li.append(label, del);
       return li;
     })
   );
@@ -16,6 +26,17 @@ function render(friends) {
 async function loadFriends() {
   const res = await fetch('/api/friends');
   render(await res.json());
+}
+
+async function deleteFriend(name) {
+  errorEl.textContent = '';
+  const res = await fetch(`/api/friends/${encodeURIComponent(name)}`, { method: 'DELETE' });
+  const data = await res.json();
+  if (!res.ok) {
+    errorEl.textContent = data.error || 'Something went wrong';
+    return;
+  }
+  render(data);
 }
 
 form.addEventListener('submit', async (e) => {

@@ -55,6 +55,12 @@ body {
 .error { color: #b91c1c; text-align: center; min-height: 1.5em; margin-top: 10px; }
 .friend-list { list-style: none; max-width: 480px; margin: 16px auto 0; }
 .friend-list li {
+  display: flex; justify-content: space-between; align-items: center;
   padding: 14px 18px; margin-bottom: 8px; background: #f1f5f9;
   border-left: 4px solid #0ea5e9; border-radius: 6px; font-weight: 500;
 }
+.btn-delete {
+  background: transparent; color: #b91c1c; border: 1px solid #fca5a5; border-radius: 6px;
+  padding: 4px 12px; font-size: .9rem; cursor: pointer; transition: background .2s, color .2s;
+}
+.btn-delete:hover { background: #b91c1c; color: #fff; }
